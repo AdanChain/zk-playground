@@ -42,7 +42,7 @@ describe("quadratic circuit", () => {
     let jsonCalldata;
 
     beforeEach(async () => {
-      const VerifierFactory  = await ethers.getContractFactory("Verifier");
+      const VerifierFactory  = await ethers.getContractFactory("contracts/QuadraticVerifier.sol:Verifier");
       verifier = await VerifierFactory.deploy();
       const {proof, publicSignals} = await snarkjs.groth16.fullProve(sampleInput, "circuits/quadratic.wasm", "circuits/quadratic.zkey");
       const rawcalldata = await snarkjs.groth16.exportSolidityCallData(proof, publicSignals);
